@@ -1,0 +1,79 @@
+---
+# Site override of al_folio_core 1.0.15 assets/css/main.scss.
+# Changes: the theme colors passed to "variables" (purple -> blue in light mode, cyan -> light blue in dark mode),
+# and the "Bra-ket name" block at the end of the file.
+# When upgrading al_folio_core, compare this file with the gem's version.
+---
+@charset "utf-8";
+
+@use "sass:math";
+@use "sass:string";
+
+@use "variables" with (
+  $max-content-width: {{ site.max_width | default:  "930px" }},
+  $purple-color: #1a5fb4,
+  $cyan-color: #62a0ea
+);
+
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+// -----------------------------------------------------------------------------
+// Bra-ket name: |Lorenzo Gabellini⟩ on the homepage title and on the navbar brand.
+// The delimiters are SVG masks (same shapes as assets/img/favicon.svg) painted in
+// the theme color, so they look the same in every font and follow light/dark mode.
+// -----------------------------------------------------------------------------
+$ket-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 64'%3E%3Cpath d='M6 6V58' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+$ket-angle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 64'%3E%3Cpath d='M4 6L16 32L4 58' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+// The homepage is the only page whose header sits next to a .profile block.
+.post:has(.profile) > .post-header > .post-title,
+.navbar-brand.title {
+  // Flex drops the whitespace text nodes around the name, so the spacing is set by `gap` only.
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 0.25em;
+
+  &::before,
+  &::after {
+    content: "";
+    align-self: stretch;
+    background-color: var(--global-theme-color);
+  }
+
+  &::before {
+    width: 0.3em;
+    margin-right: -0.1em;
+    -webkit-mask: $ket-bar no-repeat center / contain;
+    mask: $ket-bar no-repeat center / contain;
+  }
+
+  &::after {
+    width: 0.4em;
+    margin-left: -0.1em;
+    -webkit-mask: $ket-angle no-repeat center / contain;
+    mask: $ket-angle no-repeat center / contain;
+  }
+}
+
+.post:has(.profile) > .post-header > .post-title {
+  display: flex;
+}
+
+.navbar-brand.title {
+  display: inline-flex;
+}

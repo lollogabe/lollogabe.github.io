@@ -1,13 +1,20 @@
 ---
 layout: page
-title: projects
-permalink: /projects/
-description: A growing collection of your cool projects.
+title: research
+permalink: /research/
+description:
 nav: true
-nav_order: 3
-display_categories: [work, fun]
+nav_order: 2
+coming_soon: true # set to false once there are entries in _projects/
+# display_categories: [] # uncomment and list categories to group the entries in _projects/ by their `category`
 horizontal: false
 ---
+
+{% if page.coming_soon %}
+
+<p><em>Coming soon.</em></p>
+
+{% else %}
 
 <!-- pages/projects.md -->
 <div class="projects">
@@ -63,3 +70,5 @@ horizontal: false
   {% endif %}
 {% endif %}
 </div>
+
+{% endif %}
