@@ -17,6 +17,8 @@ The prior is not tied to specific observables: the estimators generalize to obse
 
 **My role:** I lead the development of the method and the numerical experiments.
 
+**Computing resources:** awarded an ISCRA-C allocation on the Leonardo supercomputer (CINECA).
+
 <div class="row justify-content-sm-center">
   <div class="col-sm-10 mt-3 mt-md-0">
     {% include figure.liquid path="assets/img/projects/shadows_bias_variance.png" title="Bias-variance trade-off" class="img-fluid rounded z-depth-1" %}
