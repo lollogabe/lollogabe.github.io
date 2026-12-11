@@ -66,7 +66,22 @@ ninja.data = [{
           section: "News",},{id: "news-epfl-exchange-start",
           title: 'EPFL exchange start',
           description: "",
-          section: "News",},{
+          section: "News",},{id: "projects-learned-priors-for-few-shot-classical-shadows",
+          title: 'Learned priors for few-shot classical shadows',
+          description: "Neural estimators that learn a prior over a Hamiltonian family, trading a little bias for a large variance reduction when only a few measurement shots are available.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_few_shot_shadows/";
+            },},{id: "projects-unsupervised-anomaly-detection-on-boosted-jets",
+          title: 'Unsupervised anomaly detection on boosted jets',
+          description: "An autoencoder trained only on background finds top-quark jets in simulated LHC calorimeter images through its latent-space geometry.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_jet_anomaly_detection/";
+            },},{id: "projects-quantum-state-tomography-amp-bell-test-of-quantum-dot-entangled-photons",
+          title: 'Quantum state tomography &amp;amp; Bell test of quantum-dot entangled photons',
+          description: "Reconstructing the two-photon density matrix of polarization-entangled pairs from a quantum dot, and violating the CHSH inequality.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_qst_quantum_dot/";
+            },},{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
