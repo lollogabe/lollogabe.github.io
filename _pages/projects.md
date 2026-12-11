@@ -5,70 +5,30 @@ permalink: /research/
 description:
 nav: true
 nav_order: 2
-coming_soon: true # set to false once there are entries in _projects/
-# display_categories: [] # uncomment and list categories to group the entries in _projects/ by their `category`
-horizontal: false
+sections:
+  - title: Research
+    category: research
+  - title: Projects
+    category: projects
 ---
 
-{% if page.coming_soon %}
+{% for section in page.sections %}
 
-<p><em>Coming soon.</em></p>
+<h2 class="{% if forloop.first %}mt-2{% else %}mt-5{% endif %} mb-3">{{ section.title }}</h2>
 
-{% else %}
+{% if section.category == "research" %}
 
-<!-- pages/projects.md -->
-<div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-  {% endfor %}
-
-{% else %}
-
-<!-- Display projects without categories -->
-
-{% assign sorted_projects = site.projects | sort: "importance" %}
-
-  <!-- Generate cards for each project -->
-
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
+<p><strong>Current work.</strong> I am doing my MSc thesis in the <a href="https://www.epfl.ch/labs/hqc/">HQC Lab</a> at EPFL with Prof. Pasquale Scarlino and Prof. Bernard Van Heck, working on the realization of a gatemon qubit for junction readout.</p>
 {% endif %}
+
+{% assign items = site.projects | where: "category", section.category | sort: "importance" %}
+{% for project in items %}
+
+<div class="mb-4">
+  <a href="{{ project.url | relative_url }}"><strong>{{ project.title }}</strong></a><br>
+  <em class="text-muted">{{ project.context }}</em><br>
+  {{ project.description }}
+  {% if project.github %}<a href="{{ project.github }}">[code]</a>{% endif %}
 </div>
-
-{% endif %}
+{% endfor %}
+{% endfor %}
